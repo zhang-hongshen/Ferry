@@ -22,5 +22,5 @@ A fast, unified file transfer client for S3, SFTP, and WebDAV.
 2. **Install via curl**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Ferry/master/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Ferry/main/install.sh | sh
    ```
