@@ -1,4 +1,4 @@
-# Ferry
+# River
 
 A fast, unified file transfer client for S3, SFTP, and WebDAV.
 
@@ -23,4 +23,4 @@ A fast, unified file transfer client for S3, SFTP, and WebDAV.
 
 2. **Download from GitHub Releases**
 
-   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Ferry/releases), open it, and move Ferry to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Ferry/releases), open it, and move River to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
