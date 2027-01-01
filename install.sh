@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-REPO="zhang-hongshen/Ferry"
+REPO="zhang-hongshen/River"
 APP_NAME="River"
 DMG_SEP="-"
 MIN_MACOS=15

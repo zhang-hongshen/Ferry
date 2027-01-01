@@ -18,9 +18,9 @@ A fast, unified file transfer client for S3, SFTP, and WebDAV.
 1. **Install via curl**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Ferry/main/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/River/main/install.sh | sh
    ```
 
 2. **Download from GitHub Releases**
 
-   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Ferry/releases), open it, and move River to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/River/releases), open it, and move River to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
