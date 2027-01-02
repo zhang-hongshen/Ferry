@@ -93,7 +93,7 @@ jobs:
           DOWNLOAD_BASE="$RELEASES_URL/download"
           FEED_URL="${CUSTOM_FEED_URL:-$RELEASES_URL/latest/download/appcast.xml}"
           if [[ "$SOURCE_REPOSITORY_PRIVATE" == true && -z "$CUSTOM_FEED_URL" ]]; then
-            # Sign the feed, but keep the updater idle when downloads require GitHub authentication.
+            # Private GitHub downloads need authentication, so leave automatic updates disabled.
             FEED_URL=""
           elif [[ ! "$FEED_URL" =~ ^https://[^/@[:space:]]+(/[^[:space:]]*)?$ || "$FEED_URL" == *[?#]* ]]; then
             echo "::error::SPARKLE_FEED_URL must be an HTTPS URL"
@@ -237,7 +237,7 @@ jobs:
         run: |
           git tag -l --format='%(contents:body)' "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
 
-      - name: Generate signed update feed
+      - name: Verify the app and sign the update feed when enabled
         if: env.SPARKLE_PUBLIC_KEY != '' && steps.meta.outputs.prerelease != 'true'
         env:
           VERSION: ${{ steps.meta.outputs.version }}
@@ -247,10 +247,12 @@ jobs:
           test "$(plutil -extract CFBundleShortVersionString raw -o - "$PLIST")" = "$VERSION"
           test "$(plutil -extract CFBundleVersion raw -o - "$PLIST")" = "$GITHUB_RUN_NUMBER"
           test "$(plutil -extract SUPublicEDKey raw -o - "$PLIST")" = "$SPARKLE_PUBLIC_KEY"
-          if [[ -n "$SPARKLE_FEED_URL" ]]; then
-            test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
-          fi
+          test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
           test -d "$APP_PATH/Contents/Frameworks/Sparkle.framework"
+
+          if [[ -z "$SPARKLE_FEED_URL" ]]; then
+            exit 0
+          fi
 
           TOOLS="$RUNNER_TEMP/sparkle"
           mkdir -p "$TOOLS"
@@ -282,11 +284,9 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
           PRERELEASE: ${{ steps.meta.outputs.prerelease }}
         run: |
-          (cd "$(dirname "$DMG_PATH")" && shasum -a 256 "$(basename "$DMG_PATH")" > "$DMG_PATH.sha256")
-
           flags=(--title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md")
           [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
-          assets=("$DMG_PATH" "$DMG_PATH.sha256")
+          assets=("$DMG_PATH")
           if [[ -n "${APPCAST_PATH:-}" ]]; then
             assets+=("$APPCAST_PATH")
           fi
